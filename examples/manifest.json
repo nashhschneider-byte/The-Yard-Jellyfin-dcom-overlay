@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Example Movie",
+    "file": "Example Movie Commentary.mp3",
+    "aliases": ["examplemovie"],
+    "offsetSeconds": 0
+  },
+  {
+    "title": "Example Movie With Intro Trim",
+    "file": "Example Movie With Intro Trim.wav",
+    "aliases": ["examplemoviewithintrotrim"],
+    "offsetSeconds": 4.5
+  }
+]

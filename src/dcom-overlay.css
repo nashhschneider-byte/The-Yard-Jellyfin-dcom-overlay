@@ -1,0 +1,173 @@
+.dcom-fab {
+  position: fixed;
+  right: max(88px, calc(env(safe-area-inset-right) + 88px));
+  bottom: max(26px, calc(env(safe-area-inset-bottom) + 26px));
+  z-index: 100000;
+  min-width: 58px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(17, 20, 31, 0.82);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  color: #f7f8ff;
+  cursor: pointer;
+  font: 700 12px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  backdrop-filter: blur(12px);
+}
+
+.dcom-fab[hidden] {
+  display: none !important;
+}
+
+.dcom-fab.is-open,
+.dcom-fab:hover {
+  border-color: rgba(51, 214, 255, 0.62);
+  background: rgba(124, 92, 255, 0.9);
+}
+
+.dcom-panel {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(92px, env(safe-area-inset-bottom));
+  z-index: 99999;
+  width: min(330px, calc(100vw - 28px));
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: rgba(17, 20, 31, 0.9);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+  color: #f7f8ff;
+  font: 13px/1.35 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  backdrop-filter: blur(12px);
+}
+
+.dcom-panel[hidden] {
+  display: none !important;
+}
+
+.dcom-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dcom-title {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dcom-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.dcom-subtitle {
+  margin-top: 2px;
+  overflow: hidden;
+  color: rgba(247, 248, 255, 0.72);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dcom-toggle {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 11px;
+  background: #7c5cff;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.dcom-hide {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.dcom-toggle.is-off {
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.dcom-row {
+  display: grid;
+  grid-template-columns: 86px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.dcom-row label,
+.dcom-row output {
+  color: rgba(247, 248, 255, 0.82);
+}
+
+.dcom-row output {
+  text-align: right;
+}
+
+.dcom-row input[type="range"] {
+  width: 100%;
+  accent-color: #33d6ff;
+}
+
+.dcom-offset-row {
+  margin-top: 12px;
+}
+
+.dcom-offset-actions {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.dcom-offset-actions button {
+  min-width: 0;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.84);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dcom-offset-actions button:hover {
+  background: rgba(51, 214, 255, 0.2);
+  color: #fff;
+}
+
+.dcom-status {
+  margin-top: 10px;
+  color: rgba(247, 248, 255, 0.58);
+  font-size: 12px;
+}
+
+@media (max-width: 680px) {
+  .dcom-fab {
+    right: 78px;
+    bottom: 20px;
+  }
+
+  .dcom-panel {
+    right: 14px;
+    bottom: 82px;
+  }
+}

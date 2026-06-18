@@ -1,0 +1,6 @@
+services:
+  jellyfin:
+    volumes:
+      - ./web-index-dcom.html:/usr/share/jellyfin/web/index.html:ro
+      - ./dcom-overlay:/usr/share/jellyfin/web/dcom-overlay:ro
+      - /path/to/commentary-audio:/usr/share/jellyfin/web/dcom-audio:ro

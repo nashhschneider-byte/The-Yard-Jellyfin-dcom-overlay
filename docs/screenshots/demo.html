@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>jellyfin-dcom-overlay demo</title>
+  <link rel="stylesheet" href="../../src/dcom-overlay.css">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #05070d;
+      color: #f7f8ff;
+      font: 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .demo-player {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(124, 92, 255, 0.22), transparent 32%),
+        radial-gradient(circle at 70% 70%, rgba(51, 214, 255, 0.14), transparent 34%),
+        linear-gradient(135deg, #070916 0%, #111526 100%);
+    }
+
+    .demo-frame {
+      width: min(78vw, 980px);
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        rgba(10, 13, 24, 0.86);
+      background-size: 54px 54px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.46);
+    }
+
+    .demo-title {
+      text-align: center;
+    }
+
+    .demo-title strong {
+      display: block;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+
+    .demo-title span {
+      color: rgba(247, 248, 255, 0.62);
+    }
+
+    .demo-controls {
+      position: fixed;
+      right: 22px;
+      bottom: 20px;
+      left: 22px;
+      height: 54px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .demo-controls::before {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 170px;
+      top: 25px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #7c5cff 0 38%, rgba(255,255,255,0.2) 38%);
+    }
+
+    .demo-controls::after {
+      content: "⚙";
+      position: absolute;
+      right: 58px;
+      top: 12px;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <main class="demo-player">
+    <section class="demo-frame">
+      <div class="demo-title">
+        <strong>Example Movie</strong>
+        <span>Commentary overlay demo</span>
+      </div>
+    </section>
+  </main>
+  <div class="demo-controls"></div>
+  <button class="dcom-fab is-open" type="button">Commentary</button>
+  <section class="dcom-panel" id="panel">
+    <div class="dcom-header">
+      <div class="dcom-title-wrap">
+        <div class="dcom-title">Commentary</div>
+        <div class="dcom-subtitle">Example Movie Commentary.mp3</div>
+      </div>
+      <div class="dcom-actions">
+        <button class="dcom-toggle" type="button">On</button>
+        <button class="dcom-hide" type="button">Hide</button>
+      </div>
+    </div>
+    <div class="dcom-row">
+      <label>Movie</label>
+      <input type="range" min="0" max="1" step="0.01" value="0.45">
+      <output>45%</output>
+    </div>
+    <div class="dcom-row">
+      <label>Commentary</label>
+      <input type="range" min="0" max="1" step="0.01" value="0.85">
+      <output>85%</output>
+    </div>
+    <div class="dcom-row dcom-offset-row">
+      <label>Offset</label>
+      <input type="range" min="-180" max="180" step="0.25" value="4.5">
+      <output>+4.5s</output>
+    </div>
+    <div class="dcom-offset-actions">
+      <button type="button">-5s</button>
+      <button type="button">-1s</button>
+      <button type="button">Reset</button>
+      <button type="button">+1s</button>
+      <button type="button">+5s</button>
+    </div>
+    <div class="dcom-status">Synced with +4.5s audio offset</div>
+  </section>
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (params.get("state") === "collapsed") {
+      document.querySelector(".dcom-fab").classList.remove("is-open");
+      document.querySelector(".dcom-panel").hidden = true;
+    }
+  </script>
+</body>
+</html>
